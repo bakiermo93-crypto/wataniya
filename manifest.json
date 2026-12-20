@@ -1,0 +1,12 @@
+{
+  "name": "شركة MEG - محطة شرم 2 و 3",
+  "short_name": "MEG شرم 2-3",
+  "description": "نظام اليوميات والحسابات السنوي - محطة شرم الشيخ 2 و 3",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a"
+}
