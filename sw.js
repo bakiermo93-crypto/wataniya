@@ -1,4 +1,4 @@
-const CACHE_NAME = "meg-sharm-2-3-v1";
+const CACHE_NAME = "meg-sharm-2-3-v2";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
