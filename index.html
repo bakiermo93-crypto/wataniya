@@ -2,31 +2,82 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>شركة MEG - محطة شرم 2 و 3</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MEG - محطة شرم 2 و 3</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0f172a">
   <style>
-    body{font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:24px}
-    .card{max-width:520px;margin:40px auto;background:#1e293b;border-radius:16px;padding:24px;border:1px solid #334155}
-    .badge{display:inline-block;background:#0ea5e9;color:#0f172a;font-weight:700;padding:4px 10px;border-radius:999px;font-size:12px}
+    body{font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:16px}
+    .card{max-width:520px;margin:32px auto;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:24px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+    .badge{display:inline-block;background:#0ea5e9;color:#082f49;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px}
     h1{margin:12px 0 6px;font-size:22px}
     p{color:#cbd5e1;line-height:1.6}
+    .field{width:100%;box-sizing:border-box;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:15px}
+    .btn{width:100%;padding:12px;margin-top:8px;border:0;border-radius:10px;background:#22c55e;color:#052e16;font-weight:700;font-size:15px;cursor:pointer}
+    .btn.secondary{background:#334155;color:#f8fafc}
+    .status{margin-top:14px;padding:12px;border-radius:10px;background:#0f172a;border:1px solid #334155;font-size:14px;white-space:pre-line}
+    .hidden{display:none}
   </style>
 </head>
 <body>
   <div class="card">
     <span class="badge">PWA جاهز</span>
-    <h1>شركة MEG - محطة شرم 2 و 3</h1>
-    <p>نظام اليوميات والحسابات السنوي • شرم الشيخ</p>
+    <h1>MEG - محطة شرم 2 و 3</h1>
     <p id="sw-status">جاري فحص ذاكرة التطبيق...</p>
+    <p id="roleBanner">جاري التحقق من الجلسة...</p>
+
+    <form id="loginForm">
+      <input id="emailInput" class="field" type="email" placeholder="البريد الإلكتروني" required>
+      <input id="passInput" class="field" type="password" placeholder="كلمة المرور" required>
+      <button class="btn" type="submit">تسجيل الدخول</button>
+    </form>
+
+    <div id="appPanel" class="hidden">
+      <p>أهلاً بك، تم التحقق من الصلاحيات بنجاح.</p>
+      <button id="logoutBtn" class="btn secondary" type="button">تسجيل الخروج</button>
+    </div>
+
+    <div id="statusBox" class="status">في انتظار تسجيل الدخول.</div>
   </div>
+
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js")
-        .then(() => document.getElementById("sw-status").textContent = "تم تفعيل الكاش المحلي (Service Worker) بنجاح.")
-        .catch(() => document.getElementById("sw-status").textContent = "الكاش يحتاج فتح الملف عبر رابط HTTPS أو سيرفر محلي.");
+        .then(() => {
+          const el = document.getElementById("sw-status");
+          if (el) el.textContent = "Service Worker مفعل.";
+        })
+        .catch(() => {
+          const el = document.getElementById("sw-status");
+          if (el) el.textContent = "تعذر تفعيل Service Worker.";
+        });
     }
   </script>
-</body>
-</html>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB_djX1HnL0Dz42ineYN1rehV1nkPk9Obw",
+      authDomain: "meg2-3.firebaseapp.com",
+      projectId: "meg2-3",
+      storageBucket: "meg2-3.firebasestorage.app",
+      messagingSenderId: "1033546201533",
+      appId: "1:1033546201533:web:67e09e1d02b55e58237ad4",
+      measurementId: "G-F1W4XEKMHL"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = get
+    
